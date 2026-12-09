@@ -1,0 +1,24 @@
+5000 random worlds (seeds 0..4999) per scenario
+
+1. Baseline: 4 strategies, mixed winners and losers
+   matched brute force 5000/5000 (100.0%), missed 0
+   portfolios scored: keep-highest 10 avg vs brute force 15   (3s)
+
+2. Bigger pool: 8 strategies
+   matched brute force 4999/5000 (100.0%), missed 1
+   when it missed: avg Sharpe shortfall 0.01, worst 0.01
+   portfolios scored: keep-highest 38 avg vs brute force 255   (8s)
+
+3. Highly correlated: 6 strategies that move together
+   matched brute force 5000/5000 (100.0%), missed 0
+   portfolios scored: keep-highest 23 avg vs brute force 63   (4s)
+
+4. Mostly losers: 6 strategies, most lose money
+   matched brute force 5000/5000 (100.0%), missed 0
+   portfolios scored: keep-highest 22 avg vs brute force 63   (4s)
+
+5. Hedged pairs: 6 strategies, opposite-swing pairs + 1 strong single
+   matched brute force 1523/5000 (30.5%), missed 3477
+   when it missed: avg Sharpe shortfall 2.02, worst 8.07
+   portfolios scored: keep-highest 22 avg vs brute force 63   (6s)
+

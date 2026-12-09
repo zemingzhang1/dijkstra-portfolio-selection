@@ -1,0 +1,73 @@
+Seed 3. Edge weight = -Sharpe of the combined portfolio (equal-weight daily returns).
+
+INITIAL
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  no       Start
+    Corn            inf  no       -
+    Soybean         inf  no       -
+    Nat gas         inf  no       -
+    Coffee          inf  no       -
+
+ITERATION 1: visit Start (cost +0.00, path Start) -> locked
+  Start -> Corn        portfolio Corn: Sharpe -1.58, weight +1.58, path cost +0.00 + (+1.58) = +1.58 | < inf -> UPDATE
+  Start -> Soybean     portfolio Soybean: Sharpe -0.32, weight +0.32, path cost +0.00 + (+0.32) = +0.32 | < inf -> UPDATE
+  Start -> Nat gas     portfolio Nat gas: Sharpe +3.04, weight -3.04, path cost +0.00 + (-3.04) = -3.04 | < inf -> UPDATE
+  Start -> Coffee      portfolio Coffee: Sharpe +0.28, weight -0.28, path cost +0.00 + (-0.28) = -0.28 | < inf -> UPDATE
+  Table after this iteration:
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  yes      Start
+    Corn          +1.58  no       Start -> Corn
+    Soybean       +0.32  no       Start -> Soybean
+    Nat gas       -3.04  no       Start -> Nat gas
+    Coffee        -0.28  no       Start -> Coffee
+
+ITERATION 2: visit Nat gas (cost -3.04, path Start -> Nat gas) -> locked
+  Nat gas -> Corn      portfolio Corn + Nat gas: Sharpe +1.24, weight -1.24, path cost -3.04 + (-1.24) = -4.29 | < +1.58 -> UPDATE
+  Nat gas -> Soybean   portfolio Soybean + Nat gas: Sharpe +2.04, weight -2.04, path cost -3.04 + (-2.04) = -5.08 | < +0.32 -> UPDATE
+  Nat gas -> Coffee    portfolio Nat gas + Coffee: Sharpe +2.38, weight -2.38, path cost -3.04 + (-2.38) = -5.42 | < -0.28 -> UPDATE
+  Table after this iteration:
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  yes      Start
+    Corn          -4.29  no       Start -> Nat gas -> Corn
+    Soybean       -5.08  no       Start -> Nat gas -> Soybean
+    Nat gas       -3.04  yes      Start -> Nat gas
+    Coffee        -5.42  no       Start -> Nat gas -> Coffee
+
+ITERATION 3: visit Coffee (cost -5.42, path Start -> Nat gas -> Coffee) -> locked
+  Coffee -> Corn       portfolio Corn + Nat gas + Coffee: Sharpe +1.12, weight -1.12, path cost -5.42 + (-1.12) = -6.55 | < -4.29 -> UPDATE
+  Coffee -> Soybean    portfolio Soybean + Nat gas + Coffee: Sharpe +1.87, weight -1.87, path cost -5.42 + (-1.87) = -7.29 | < -5.08 -> UPDATE
+  Coffee -> Nat gas    skip: Nat gas is already in this portfolio (loop)
+  Table after this iteration:
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  yes      Start
+    Corn          -6.55  no       Start -> Nat gas -> Coffee -> Corn
+    Soybean       -7.29  no       Start -> Nat gas -> Coffee -> Soybean
+    Nat gas       -3.04  yes      Start -> Nat gas
+    Coffee        -5.42  yes      Start -> Nat gas -> Coffee
+
+ITERATION 4: visit Soybean (cost -7.29, path Start -> Nat gas -> Coffee -> Soybean) -> locked
+  Soybean -> Corn      portfolio Corn + Soybean + Nat gas + Coffee: Sharpe +0.87, weight -0.87, path cost -7.29 + (-0.87) = -8.16 | < -6.55 -> UPDATE
+  Soybean -> Nat gas   skip: Nat gas is already in this portfolio (loop)
+  Soybean -> Coffee    skip: Coffee is already in this portfolio (loop)
+  Table after this iteration:
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  yes      Start
+    Corn          -8.16  no       Start -> Nat gas -> Coffee -> Soybean -> Corn
+    Soybean       -7.29  yes      Start -> Nat gas -> Coffee -> Soybean
+    Nat gas       -3.04  yes      Start -> Nat gas
+    Coffee        -5.42  yes      Start -> Nat gas -> Coffee
+
+ITERATION 5: visit Corn (cost -8.16, path Start -> Nat gas -> Coffee -> Soybean -> Corn) -> locked
+  Corn -> Soybean      skip: Soybean is already in this portfolio (loop)
+  Corn -> Nat gas      skip: Nat gas is already in this portfolio (loop)
+  Corn -> Coffee       skip: Coffee is already in this portfolio (loop)
+  Table after this iteration:
+    Node           Cost  Visited  Path from Start
+    Start         +0.00  yes      Start
+    Corn          -8.16  yes      Start -> Nat gas -> Coffee -> Soybean -> Corn
+    Soybean       -7.29  yes      Start -> Nat gas -> Coffee -> Soybean
+    Nat gas       -3.04  yes      Start -> Nat gas
+    Coffee        -5.42  yes      Start -> Nat gas -> Coffee
+
+DIJKSTRA ANSWER: cheapest node Corn, path Start -> Nat gas -> Coffee -> Soybean -> Corn
+  portfolio Corn + Soybean + Nat gas + Coffee: Sharpe +0.87

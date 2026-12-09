@@ -1,0 +1,91 @@
+Seed 3: max Sharpe +3.04, min Sharpe -1.58  ->  weight = (3.04 - Sharpe) / 4.62
+  Normalized weight of every portfolio (best first):
+    {3}            Sharpe +3.04  weight 0.000
+    {3, 4}         Sharpe +2.38  weight 0.144
+    {2, 3}         Sharpe +2.04  weight 0.218
+    {2, 3, 4}      Sharpe +1.87  weight 0.254
+    {1, 3}         Sharpe +1.24  weight 0.390
+    {1, 3, 4}      Sharpe +1.12  weight 0.415
+    {1, 2, 3, 4}   Sharpe +0.87  weight 0.471
+    {1, 2, 3}      Sharpe +0.85  weight 0.474
+    {4}            Sharpe +0.28  weight 0.598
+    {2, 4}         Sharpe -0.03  weight 0.665
+    {2}            Sharpe -0.32  weight 0.729
+    {1, 4}         Sharpe -0.79  weight 0.831
+    {1, 2, 4}      Sharpe -0.88  weight 0.849
+    {1, 2}         Sharpe -1.34  weight 0.949
+    {1}            Sharpe -1.58  weight 1.000
+  visit node 0  (cost +0.00, portfolio {})  -> locked
+      0->1: portfolio {1} Sharpe -1.58, edge +1.00, path cost +1.00  (was +inf) -> update
+      0->2: portfolio {2} Sharpe -0.32, edge +0.73, path cost +0.73  (was +inf) -> update
+      0->3: portfolio {3} Sharpe 3.04, edge +0.00, path cost +0.00  (was +inf) -> update
+      0->4: portfolio {4} Sharpe 0.28, edge +0.60, path cost +0.60  (was +inf) -> update
+  visit node 3  (cost +0.00, portfolio {3})  -> locked
+      3->1: portfolio {1, 3} Sharpe 1.24, edge +0.39, path cost +0.39  (was +1.00) -> update
+      3->2: portfolio {2, 3} Sharpe 2.04, edge +0.22, path cost +0.22  (was +0.73) -> update
+      3->4: portfolio {3, 4} Sharpe 2.38, edge +0.14, path cost +0.14  (was +0.60) -> update
+  visit node 4  (cost +0.14, portfolio {3, 4})  -> locked
+      4->1: path cost +0.56 not better than +0.39
+      4->2: path cost +0.40 not better than +0.22
+      4->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+  visit node 2  (cost +0.22, portfolio {2, 3})  -> locked
+      2->1: path cost +0.69 not better than +0.39
+      2->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+      2->4: skip, node 4 already visited (path cost would be +0.47)
+  visit node 1  (cost +0.39, portfolio {1, 3})  -> locked
+      1->2: skip, node 2 already visited (path cost would be +0.86)
+      1->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+      1->4: skip, node 4 already visited (path cost would be +0.81)
+    node 1: cost 0.390  true shortest 0.390
+    node 2: cost 0.218  true shortest 0.218
+    node 3: cost 0.000  true shortest 0.000
+    node 4: cost 0.144  true shortest 0.144
+  => Dijkstra picks {3} Sharpe +3.04 | brute force {3} +3.04
+
+Seed 7: max Sharpe +3.21, min Sharpe +0.16  ->  weight = (3.21 - Sharpe) / 3.05
+  Normalized weight of every portfolio (best first):
+    {3}            Sharpe +3.21  weight 0.000
+    {1, 2, 3}      Sharpe +3.12  weight 0.028
+    {1, 3}         Sharpe +3.11  weight 0.031
+    {2, 3}         Sharpe +2.93  weight 0.093
+    {1, 2}         Sharpe +2.11  weight 0.360
+    {1, 2, 3, 4}   Sharpe +2.10  weight 0.363
+    {2, 3, 4}      Sharpe +1.96  weight 0.411
+    {2}            Sharpe +1.86  weight 0.441
+    {1, 2, 4}      Sharpe +1.42  weight 0.588
+    {1, 3, 4}      Sharpe +1.27  weight 0.635
+    {2, 4}         Sharpe +1.25  weight 0.642
+    {1}            Sharpe +1.08  weight 0.700
+    {3, 4}         Sharpe +1.07  weight 0.701
+    {1, 4}         Sharpe +0.41  weight 0.918
+    {4}            Sharpe +0.16  weight 1.000
+  visit node 0  (cost +0.00, portfolio {})  -> locked
+      0->1: portfolio {1} Sharpe 1.08, edge +0.70, path cost +0.70  (was +inf) -> update
+      0->2: portfolio {2} Sharpe 1.86, edge +0.44, path cost +0.44  (was +inf) -> update
+      0->3: portfolio {3} Sharpe 3.21, edge +0.00, path cost +0.00  (was +inf) -> update
+      0->4: portfolio {4} Sharpe 0.16, edge +1.00, path cost +1.00  (was +inf) -> update
+  visit node 3  (cost +0.00, portfolio {3})  -> locked
+      3->1: portfolio {1, 3} Sharpe 3.11, edge +0.03, path cost +0.03  (was +0.70) -> update
+      3->2: portfolio {2, 3} Sharpe 2.93, edge +0.09, path cost +0.09  (was +0.44) -> update
+      3->4: portfolio {3, 4} Sharpe 1.07, edge +0.70, path cost +0.70  (was +1.00) -> update
+  visit node 1  (cost +0.03, portfolio {1, 3})  -> locked
+      1->2: portfolio {1, 2, 3} Sharpe 3.12, edge +0.03, path cost +0.06  (was +0.09) -> update
+      1->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+      1->4: portfolio {1, 3, 4} Sharpe 1.27, edge +0.64, path cost +0.67  (was +0.70) -> update
+  visit node 2  (cost +0.06, portfolio {1, 2, 3})  -> locked
+      2->1: skip, strategy 1 is already in this portfolio (going back is a loop)
+      2->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+      2->4: portfolio {1, 2, 3, 4} Sharpe 2.10, edge +0.36, path cost +0.42  (was +0.67) -> update
+  visit node 4  (cost +0.42, portfolio {1, 2, 3, 4})  -> locked
+      4->1: skip, strategy 1 is already in this portfolio (going back is a loop)
+      4->2: skip, strategy 2 is already in this portfolio (going back is a loop)
+      4->3: skip, strategy 3 is already in this portfolio (going back is a loop)
+    node 1: cost 0.031  true shortest 0.031
+    node 2: cost 0.060  true shortest 0.060
+    node 3: cost 0.000  true shortest 0.000
+    node 4: cost 0.423  true shortest 0.423
+  => Dijkstra picks {3} Sharpe +3.21 | brute force {3} +3.21
+
+Normalized weights over many seeds:
+  all runs         : 1000 runs, worse pick than brute force 380, wrong locked cost 61
+  all-positive runs: 515 runs, worse pick than brute force 364, wrong locked cost 77

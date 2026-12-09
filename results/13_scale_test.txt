@@ -1,0 +1,6 @@
+    n            brute force  Dijkstra scored  bundled scored   match?   time
+   10                  1,023               55              55      yes     0s
+   16                 65,535              136             136      yes     0s
+   30          1,073,741,823              465             465      n/a     0s
+   60                  ~1e18            1,830           1,830      n/a     0s
+  100                  ~1e30            5,050           5,050      n/a     0s

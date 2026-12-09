@@ -1,0 +1,9 @@
+Iteration 0 (visit Start): Corn: Corn 1.51 | Soybean: Soybean 1.53 | Nat gas: Nat gas 0.14 | Coffee: Coffee 0.89
+Iteration 1 (visit Soybean): Corn: Corn + Soybean 1.97 | Soybean: Soybean 1.53 | Nat gas: Soybean + Nat gas 0.65 | Coffee: Soybean + Coffee 1.79
+Iteration 2 (visit Corn): Corn: Corn + Soybean 1.97 | Soybean: Soybean 1.53 | Nat gas: Corn + Soybean + Nat gas 1.34 | Coffee: Corn + Soybean + Coffee 2.29
+Iteration 3 (visit Coffee): Corn: Corn + Soybean 1.97 | Soybean: Soybean 1.53 | Nat gas: Corn + Soybean + Nat gas + Coffee 1.67 | Coffee: Corn + Soybean + Coffee 2.29
+Iteration 4 (visit Nat gas): Corn: Corn + Soybean 1.97 | Soybean: Soybean 1.53 | Nat gas: Corn + Soybean + Nat gas + Coffee 1.67 | Coffee: Corn + Soybean + Coffee 2.29
+
+Seed 20 pick: Corn + Soybean + Coffee 2.29 | brute force: Corn + Soybean + Coffee 2.29
+
+1000 runs: worse than brute force in 0

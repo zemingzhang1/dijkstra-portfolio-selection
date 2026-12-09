@@ -1,0 +1,66 @@
+5000 random worlds per scenario. Matched = found the same best Sharpe as brute force.
+
+1. Baseline: 4 strategies, mixed winners and losers   (brute force scores 15)
+   1 baseline (textbook)          matched  5000/5000   scored    10 avg
+   2 no lock (re-check visited)   matched  5000/5000   scored    10 avg
+   3 corr bonus L=2               matched  4998/5000   scored    10 avg
+   4 keep 2 per node              matched  5000/5000   scored    10 avg
+   5 keep 3 per node              matched  5000/5000   scored    11 avg
+   6 seed pairs                   matched  5000/5000   scored    13 avg
+   7 pair moves (all pairs)       matched  5000/5000   scored    13 avg
+   8 bundle hedges (corr<-0.5)    matched  5000/5000   scored    10 avg
+   (4s)
+
+2. Bigger pool: 8 strategies   (brute force scores 255)
+   1 baseline (textbook)          matched  4995/5000   scored    36 avg
+   2 no lock (re-check visited)   matched  4995/5000   scored    36 avg
+   3 corr bonus L=2               matched  4878/5000   scored    36 avg
+   4 keep 2 per node              matched  4995/5000   scored    36 avg
+   5 keep 3 per node              matched  4997/5000   scored    38 avg
+   6 seed pairs                   matched  4995/5000   scored    57 avg
+   7 pair moves (all pairs)       matched  4997/5000   scored    77 avg
+   8 bundle hedges (corr<-0.5)    matched  4995/5000   scored    36 avg
+   (14s)
+
+3. Highly correlated: 6 strategies that move together   (brute force scores 63)
+   1 baseline (textbook)          matched  5000/5000   scored    21 avg
+   2 no lock (re-check visited)   matched  5000/5000   scored    21 avg
+   3 corr bonus L=2               matched  4955/5000   scored    21 avg
+   4 keep 2 per node              matched  5000/5000   scored    23 avg
+   5 keep 3 per node              matched  5000/5000   scored    25 avg
+   6 seed pairs                   matched  5000/5000   scored    31 avg
+   7 pair moves (all pairs)       matched  5000/5000   scored    40 avg
+   8 bundle hedges (corr<-0.5)    matched  5000/5000   scored    21 avg
+   (7s)
+
+4. Mostly losers: 6 strategies, most lose money   (brute force scores 63)
+   1 baseline (textbook)          matched  5000/5000   scored    21 avg
+   2 no lock (re-check visited)   matched  5000/5000   scored    21 avg
+   3 corr bonus L=2               matched  4977/5000   scored    21 avg
+   4 keep 2 per node              matched  5000/5000   scored    24 avg
+   5 keep 3 per node              matched  5000/5000   scored    27 avg
+   6 seed pairs                   matched  5000/5000   scored    31 avg
+   7 pair moves (all pairs)       matched  5000/5000   scored    40 avg
+   8 bundle hedges (corr<-0.5)    matched  5000/5000   scored    21 avg
+   (7s)
+
+5. Hedged pairs: 6 strategies, opposite-swing pairs + 1 strong single   (brute force scores 63)
+   1 baseline (textbook)          matched  1398/5000   scored    21 avg
+   2 no lock (re-check visited)   matched  1398/5000   scored    21 avg
+   3 corr bonus L=2               matched  1280/5000   scored    21 avg
+   4 keep 2 per node              matched  1399/5000   scored    21 avg
+   5 keep 3 per node              matched  2105/5000   scored    23 avg
+   6 seed pairs                   matched  2860/5000   scored    31 avg
+   7 pair moves (all pairs)       matched  4949/5000   scored    34 avg
+   8 bundle hedges (corr<-0.5)    matched  4912/5000   scored    17 avg
+   (9s)
+
+ALL 25000
+   1 baseline (textbook)           21393/25000  (85.6%)
+   2 no lock (re-check visited)    21393/25000  (85.6%)
+   3 corr bonus L=2                21088/25000  (84.4%)
+   4 keep 2 per node               21394/25000  (85.6%)
+   5 keep 3 per node               22102/25000  (88.4%)
+   6 seed pairs                    22855/25000  (91.4%)
+   7 pair moves (all pairs)        24946/25000  (99.8%)
+   8 bundle hedges (corr<-0.5)     24907/25000  (99.6%)

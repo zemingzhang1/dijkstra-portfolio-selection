@@ -1,0 +1,28 @@
+5000 random worlds (seeds 0..4999) per scenario. Numbers = times Dijkstra matched brute force.
+
+1. Baseline: 4 strategies, mixed winners and losers
+   negated    : lowest cost 383/5000   highest Sharpe 5000/5000
+   normalized : lowest cost 3047/5000   highest Sharpe 4690/5000
+   portfolios scored: Dijkstra 10 avg vs brute force 15   (3s)
+
+2. Bigger pool: 8 strategies
+   negated    : lowest cost 9/5000   highest Sharpe 4995/5000
+   normalized : lowest cost 1210/5000   highest Sharpe 3277/5000
+   portfolios scored: Dijkstra 36 avg vs brute force 255   (8s)
+
+3. Highly correlated: 6 strategies that move together
+   negated    : lowest cost 553/5000   highest Sharpe 5000/5000
+   normalized : lowest cost 3792/5000   highest Sharpe 4881/5000
+   portfolios scored: Dijkstra 21 avg vs brute force 63   (5s)
+
+4. Mostly losers: 6 strategies, most lose money
+   negated    : lowest cost 597/5000   highest Sharpe 5000/5000
+   normalized : lowest cost 3484/5000   highest Sharpe 4786/5000
+   portfolios scored: Dijkstra 21 avg vs brute force 63   (5s)
+
+5. Hedged pairs: 6 strategies, opposite-swing pairs + 1 strong single
+   negated    : lowest cost 31/5000   highest Sharpe 1398/5000
+   normalized : lowest cost 320/5000   highest Sharpe 2260/5000
+   portfolios scored: Dijkstra 21 avg vs brute force 63   (6s)
+
+ALL 25000: neg_low 1573/25000, neg_high 21393/25000, norm_low 11853/25000, norm_high 19894/25000

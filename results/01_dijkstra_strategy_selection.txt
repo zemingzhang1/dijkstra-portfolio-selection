@@ -1,0 +1,34 @@
+10 strategies, 1-year window (252 trading days), SYNTHETIC data
+
+Strategy                        Sharpe   Return
+Corn calendar spread              0.74     7.0%
+Soybean crush spread              2.26    32.1%
+Wheat-corn spread                 1.48    12.1%
+Crude 3-2-1 crack spread          1.19    25.2%
+Nat gas momentum                  1.10    36.3%
+Gold trend following             -0.34    -6.0%
+Live cattle carry                 1.45     9.3%
+Coffee mean reversion            -1.17   -25.2%
+Copper-aluminum spread            2.17    37.5%
+Sugar seasonal                    0.83    13.3%
+
+=== Sharpe only (score = Sharpe + 0.0 x annual return) ===
+  step 1: add Soybean crush spread         -> portfolio score 2.26
+  step 2: add Copper-aluminum spread       -> portfolio score 3.04
+  step 3: add Wheat-corn spread            -> portfolio score 3.32
+  Dijkstra pick: Sharpe 3.32, return 27.4%
+  Brute force agrees: this is also the best 3-strategy portfolio by final score.
+
+=== Sharpe + low growth tilt (score = Sharpe + 5.0 x annual return) ===
+  step 1: add Copper-aluminum spread       -> portfolio score 4.04
+  step 2: add Soybean crush spread         -> portfolio score 4.81
+  step 3: add Wheat-corn spread            -> portfolio score 4.69
+  Dijkstra pick: Sharpe 3.32, return 27.4%
+  Brute force agrees: this is also the best 3-strategy portfolio by final score.
+
+=== Sharpe + high growth tilt (score = Sharpe + 15.0 x annual return) ===
+  step 1: add Copper-aluminum spread       -> portfolio score 7.79
+  step 2: add Soybean crush spread         -> portfolio score 8.35
+  step 3: add Nat gas momentum             -> portfolio score 8.13
+  Dijkstra pick: Sharpe 2.51, return 37.5%
+  Brute force agrees: this is also the best 3-strategy portfolio by final score.

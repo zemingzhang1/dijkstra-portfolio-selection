@@ -1,0 +1,2 @@
+A) portfolio nodes, normalized, highest Sharpe: worse than brute force in 0/1000 (reached 15 of 15 portfolios)
+B) portfolio nodes, best 3 of 10, change-in-Sharpe weights: worse than brute force in 0/300; Sharpe calcs avg 175 vs brute force 120 (best 3) / 175 (all sizes up to 3)

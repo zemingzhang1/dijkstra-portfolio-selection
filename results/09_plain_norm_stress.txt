@@ -1,0 +1,23 @@
+5000 random worlds per scenario. Numbers = times it matched brute force.
+
+1. Baseline: 4 strategies, mixed winners and losers
+   NOT negated, normalized 0-1: lowest cost 0/5000   highest Sharpe 3/5000
+   negated (earlier winner)   : highest Sharpe 5000/5000   (3s)
+
+2. Bigger pool: 8 strategies
+   NOT negated, normalized 0-1: lowest cost 0/5000   highest Sharpe 0/5000
+   negated (earlier winner)   : highest Sharpe 4995/5000   (9s)
+
+3. Highly correlated: 6 strategies that move together
+   NOT negated, normalized 0-1: lowest cost 0/5000   highest Sharpe 0/5000
+   negated (earlier winner)   : highest Sharpe 5000/5000   (5s)
+
+4. Mostly losers: 6 strategies, most lose money
+   NOT negated, normalized 0-1: lowest cost 0/5000   highest Sharpe 65/5000
+   negated (earlier winner)   : highest Sharpe 5000/5000   (5s)
+
+5. Hedged pairs: 6 strategies, opposite-swing pairs + 1 strong single
+   NOT negated, normalized 0-1: lowest cost 0/5000   highest Sharpe 1/5000
+   negated (earlier winner)   : highest Sharpe 1398/5000   (6s)
+
+ALL 25000: plain_low 0/25000 (0%), plain_high 69/25000 (0%), neg_high 21393/25000 (86%)

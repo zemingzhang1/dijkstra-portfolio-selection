@@ -1,0 +1,16 @@
+ 467  2 full pair(s), 4 strategies   seed-pairs missed 389
+ 398  1 full pair(s), 2 strategies   seed-pairs missed 0
+  34  2 full pair(s), 5 strategies, +strong single   seed-pairs missed 8
+  24  1 full pair(s), 3 strategies, +strong single   seed-pairs missed 12
+  16  0 full pair(s), 3 strategies, +strong single   seed-pairs missed 2
+  12  1 full pair(s), 4 strategies, +strong single   seed-pairs missed 3
+   9  2 full pair(s), 6 strategies, +strong single   seed-pairs missed 0
+   9  1 full pair(s), 5 strategies, +strong single   seed-pairs missed 2
+   8  0 full pair(s), 4 strategies, +strong single   seed-pairs missed 1
+   8  0 full pair(s), 2 strategies, +strong single   seed-pairs missed 0
+   5  0 full pair(s), 1 strategies, +strong single   seed-pairs missed 0
+   4  0 full pair(s), 2 strategies   seed-pairs missed 0
+   3  1 full pair(s), 3 strategies   seed-pairs missed 1
+   1  2 full pair(s), 5 strategies   seed-pairs missed 1
+   1  1 full pair(s), 4 strategies   seed-pairs missed 1
+   1  0 full pair(s), 3 strategies   seed-pairs missed 0

@@ -1,0 +1,21 @@
+=== Full year: 2025-12-09 .. 2026-12-07 (250 trading days)
+Brute force (59,048 portfolios): Sharpe 2.95  =  LONG Wheat (KC HRW) + LONG Rough rice + LONG Soybeans + SHORT Wheat (Chicago)
+   Negated, lowest cost           Sharpe   1.53   scored   210   miss (short by 1.42)
+   Negated, highest Sharpe        Sharpe   2.81   scored   210   miss (short by 0.14)
+   + pair moves (all pairs)       Sharpe   2.95   scored 5,149   MATCH
+   + bundle hedges (corr<-0.5)    Sharpe   2.95   scored   552   MATCH
+
+=== First half: 2025-12-09 .. 2026-06-09 (125 trading days)
+Brute force (59,048 portfolios): Sharpe 4.04  =  LONG Wheat (KC HRW) + SHORT Corn + LONG Soybean oil + LONG Rough rice + SHORT Soybeans
+   Negated, lowest cost           Sharpe   2.06   scored   210   miss (short by 1.99)
+   Negated, highest Sharpe        Sharpe   4.01   scored   210   miss (short by 0.04)
+   + pair moves (all pairs)       Sharpe   4.04   scored 4,943   MATCH
+   + bundle hedges (corr<-0.5)    Sharpe   4.04   scored   510   MATCH
+
+=== Second half: 2026-06-10 .. 2026-12-07 (125 trading days)
+Brute force (59,048 portfolios): Sharpe 5.42  =  LONG Wheat (KC HRW) + SHORT Soybean oil + LONG Rough rice + LONG Soybeans + SHORT Wheat (Chicago)
+   Negated, lowest cost           Sharpe   2.50   scored   210   miss (short by 2.91)
+   Negated, highest Sharpe        Sharpe   5.15   scored   210   miss (short by 0.27)
+   + pair moves (all pairs)       Sharpe   5.42   scored 5,067   MATCH
+   + bundle hedges (corr<-0.5)    Sharpe   5.42   scored   527   MATCH
+
